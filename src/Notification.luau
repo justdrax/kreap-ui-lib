@@ -9,9 +9,9 @@ Notification.__index = Notification
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
-local Theme = require(script.Parent.Theme)
-local Animation = require(script.Parent.Animation)
-local Utils = require(script.Parent.Utils)
+local Theme = require(script.Theme)
+local Animation = require(script.Animation)
+local Utils = require(script.Utils)
 
 -- Notification container
 local Holder: ScreenGui?

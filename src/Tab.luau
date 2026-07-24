@@ -6,11 +6,11 @@
 local Tab = {}
 Tab.__index = Tab
 
-local Theme = require(script.Parent.Theme)
-local Animation = require(script.Parent.Animation)
-local Utils = require(script.Parent.Utils)
+local Theme = require(script.Theme)
+local Animation = require(script.Animation)
+local Utils = require(script.Utils)
 
-local Section = require(script.Parent.Section)
+local Section = require(script.Section)
 
 --[=[
     Creates a new Tab inside a window.
@@ -146,7 +146,7 @@ end
 ]=]
 function Tab:CreateButton(data: { [string]: any })
     data = data or {}
-    local Button = require(script.Parent.Elements.Button)
+    local Button = require(script.Elements.Button)
     local button = Button.new(self, data)
     table.insert(self.Elements, button)
     return button
@@ -154,7 +154,7 @@ end
 
 function Tab:CreateToggle(data: { [string]: any })
     data = data or {}
-    local Toggle = require(script.Parent.Elements.Toggle)
+    local Toggle = require(script.Elements.Toggle)
     local toggle = Toggle.new(self, data)
     table.insert(self.Elements, toggle)
     return toggle
@@ -162,7 +162,7 @@ end
 
 function Tab:CreateSlider(data: { [string]: any })
     data = data or {}
-    local Slider = require(script.Parent.Elements.Slider)
+    local Slider = require(script.Elements.Slider)
     local slider = Slider.new(self, data)
     table.insert(self.Elements, slider)
     return slider
@@ -170,7 +170,7 @@ end
 
 function Tab:CreateDropdown(data: { [string]: any })
     data = data or {}
-    local Dropdown = require(script.Parent.Elements.Dropdown)
+    local Dropdown = require(script.Elements.Dropdown)
     local dropdown = Dropdown.new(self, data)
     table.insert(self.Elements, dropdown)
     return dropdown
@@ -178,7 +178,7 @@ end
 
 function Tab:CreateTextbox(data: { [string]: any })
     data = data or {}
-    local Textbox = require(script.Parent.Elements.Textbox)
+    local Textbox = require(script.Elements.Textbox)
     local textbox = Textbox.new(self, data)
     table.insert(self.Elements, textbox)
     return textbox
@@ -186,7 +186,7 @@ end
 
 function Tab:CreateLabel(data: { [string]: any })
     data = data or {}
-    local Label = require(script.Parent.Elements.Label)
+    local Label = require(script.Elements.Label)
     local label = Label.new(self, data)
     table.insert(self.Elements, label)
     return label
@@ -194,7 +194,7 @@ end
 
 function Tab:CreateColorPicker(data: { [string]: any })
     data = data or {}
-    local ColorPicker = require(script.Parent.Elements.ColorPicker)
+    local ColorPicker = require(script.Elements.ColorPicker)
     local picker = ColorPicker.new(self, data)
     table.insert(self.Elements, picker)
     return picker
@@ -202,7 +202,7 @@ end
 
 function Tab:CreateKeybind(data: { [string]: any })
     data = data or {}
-    local Keybind = require(script.Parent.Elements.Keybind)
+    local Keybind = require(script.Elements.Keybind)
     local keybind = Keybind.new(self, data)
     table.insert(self.Elements, keybind)
     return keybind
@@ -210,7 +210,7 @@ end
 
 function Tab:CreateSearchableDropdown(data: { [string]: any })
     data = data or {}
-    local SearchableDropdown = require(script.Parent.Elements.SearchableDropdown)
+    local SearchableDropdown = require(script.Elements.SearchableDropdown)
     local dropdown = SearchableDropdown.new(self, data)
     table.insert(self.Elements, dropdown)
     return dropdown

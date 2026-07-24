@@ -6,9 +6,9 @@
 local Textbox = {}
 Textbox.__index = Textbox
 
-local Theme = require(script.Parent.Parent.Theme)
-local Animation = require(script.Parent.Parent.Animation)
-local Utils = require(script.Parent.Parent.Utils)
+local Theme = require(script.Parent.Theme)
+local Animation = require(script.Parent.Animation)
+local Utils = require(script.Parent.Utils)
 
 --[=[
     Creates a new Textbox element.

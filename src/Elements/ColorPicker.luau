@@ -6,9 +6,9 @@
 local ColorPicker = {}
 ColorPicker.__index = ColorPicker
 
-local Theme = require(script.Parent.Parent.Theme)
-local Animation = require(script.Parent.Parent.Animation)
-local Utils = require(script.Parent.Parent.Utils)
+local Theme = require(script.Parent.Theme)
+local Animation = require(script.Parent.Animation)
+local Utils = require(script.Parent.Utils)
 
 --[=[
     Parses a value into a Color3.

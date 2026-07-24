@@ -9,9 +9,9 @@ KeySystem.__index = KeySystem
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 
-local Theme = require(script.Parent.Theme)
-local Animation = require(script.Parent.Animation)
-local Utils = require(script.Parent.Utils)
+local Theme = require(script.Theme)
+local Animation = require(script.Animation)
+local Utils = require(script.Utils)
 
 local ActiveKeySystems: { KeySystem } = {}
 

@@ -6,8 +6,8 @@
 local Label = {}
 Label.__index = Label
 
-local Theme = require(script.Parent.Parent.Theme)
-local Utils = require(script.Parent.Parent.Utils)
+local Theme = require(script.Parent.Theme)
+local Utils = require(script.Parent.Utils)
 
 --[=[
     Creates a new Label element.

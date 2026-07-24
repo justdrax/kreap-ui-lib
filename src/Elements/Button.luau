@@ -8,9 +8,9 @@ Button.__index = Button
 
 local TweenService = game:GetService("TweenService")
 
-local Theme = require(script.Parent.Parent.Theme)
-local Animation = require(script.Parent.Parent.Animation)
-local Utils = require(script.Parent.Parent.Utils)
+local Theme = require(script.Parent.Theme)
+local Animation = require(script.Parent.Animation)
+local Utils = require(script.Parent.Utils)
 
 --[=[
     Creates a new Button element.

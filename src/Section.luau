@@ -6,16 +6,16 @@
 local Section = {}
 Section.__index = Section
 
-local Theme = require(script.Parent.Theme)
-local Animation = require(script.Parent.Animation)
-local Utils = require(script.Parent.Utils)
+local Theme = require(script.Theme)
+local Animation = require(script.Animation)
+local Utils = require(script.Utils)
 
-local Button = require(script.Parent.Elements.Button)
-local Toggle = require(script.Parent.Elements.Toggle)
-local Slider = require(script.Parent.Elements.Slider)
-local Dropdown = require(script.Parent.Elements.Dropdown)
-local Textbox = require(script.Parent.Elements.Textbox)
-local Label = require(script.Parent.Elements.Label)
+local Button = require(script.Elements.Button)
+local Toggle = require(script.Elements.Toggle)
+local Slider = require(script.Elements.Slider)
+local Dropdown = require(script.Elements.Dropdown)
+local Textbox = require(script.Elements.Textbox)
+local Label = require(script.Elements.Label)
 
 --[=[
     Creates a new Section.
@@ -134,7 +134,7 @@ end
     Creates a color picker in this section.
 ]=]
 function Section:CreateColorPicker(data: { [string]: any })
-    local ColorPicker = require(script.Parent.Elements.ColorPicker)
+    local ColorPicker = require(script.Elements.ColorPicker)
     local picker = ColorPicker.new(self, data)
     table.insert(self.Elements, picker)
     return picker
@@ -144,7 +144,7 @@ end
     Creates a keybind selector in this section.
 ]=]
 function Section:CreateKeybind(data: { [string]: any })
-    local Keybind = require(script.Parent.Elements.Keybind)
+    local Keybind = require(script.Elements.Keybind)
     local keybind = Keybind.new(self, data)
     table.insert(self.Elements, keybind)
     return keybind
@@ -154,7 +154,7 @@ end
     Creates a searchable dropdown in this section.
 ]=]
 function Section:CreateSearchableDropdown(data: { [string]: any })
-    local SearchableDropdown = require(script.Parent.Elements.SearchableDropdown)
+    local SearchableDropdown = require(script.Elements.SearchableDropdown)
     local dropdown = SearchableDropdown.new(self, data)
     table.insert(self.Elements, dropdown)
     return dropdown
