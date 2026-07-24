@@ -4,12 +4,17 @@ local __modules = {}
 local __cache = {}
 
 local function __require(path)
-    if __cache[path] then return __cache[path] end
+    if __cache[path] ~= nil then return __cache[path] end
     local mod = __modules[path]
     if not mod then error("Module not found: " .. tostring(path), 2) end
+    -- Cache a placeholder before loading to guard against circular dependencies.
+    local placeholder = {}
+    __cache[path] = placeholder
     local result = mod()
-    __cache[path] = result
-    return result
+    if result ~= nil then
+        __cache[path] = result
+    end
+    return __cache[path]
 end
 
 __modules['Animation.luau'] = function()
