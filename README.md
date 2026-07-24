@@ -16,8 +16,24 @@ A modern, reusable, and maintainable Roblox UI framework written in Luau.
 
 ## Quick Start
 
+### Roblox Module
+
 ```luau
 local Kreap = require(path.to.KreapUI)
+```
+
+### Loadstring (Single File)
+
+Use the bundled file in `dist/KreapUI.luau`:
+
+```luau
+local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
+```
+
+### Create a Window
+
+```luau
+local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
 
 local Window = Kreap:CreateWindow({
     Title = "Kreap UI",
