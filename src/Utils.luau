@@ -45,11 +45,10 @@ function Utils.CreateScreenGui(name: string): ScreenGui
 
     pcall(tryParent)
 
-    -- Fallback: parent to the current script's parent if nothing else works
+    -- If we still couldn't parent the ScreenGui, leave it unparented.
+    -- The caller can decide what to do; a warning helps with debugging.
     if not screenGui.Parent then
-        pcall(function()
-            screenGui.Parent = script:FindFirstAncestorOfClass("ScreenGui") or game.CoreGui
-        end)
+        warn("Kreap UI: Could not parent ScreenGui '" .. name .. "' to any known container.")
     end
 
     return screenGui
