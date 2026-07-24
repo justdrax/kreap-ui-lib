@@ -36,23 +36,23 @@ __modules['Animation.luau'] = function()
     --[=[
         Creates and plays a tween for the given object.
         Optionally accepts a callback executed when the tween completes.
-    ]=]
-    function Animation.Tween(object: Instance, info: TweenInfo, properties: { [string]: any }, callback: (() -> ())?): Tween
-        local tween = TweenService:Create(object, info, properties)
-    
-        if callback then
-            local connection: RBXScriptConnection?
-            connection = tween.Completed:Once(function()
-                if connection then
+    ]=]    function Animation.Tween(object: Instance, info: TweenInfo, properties: { [string]: any }, callback: (() -> ())?): Tween
+            local tween = TweenService:Create(object, info, properties)
+        
+            if callback then
+                local connection: RBXScriptConnection?
+                connection = tween.Completed:Connect(function()
+                    if connection and connection.Connected then
+                        connection:Disconnect()
+                    end
                     connection = nil
-                end
-                callback()
-            end)
+                    callback()
+                end)
+            end
+        
+            tween:Play()
+            return tween
         end
-    
-        tween:Play()
-        return tween
-    end
     
     --[=[
         Tweens a UI element's transparency properties safely.
@@ -3509,22 +3509,18 @@ __modules['Utils.luau'] = function()
     local Players = game:GetService("Players")
     local TweenService = game:GetService("TweenService")
     
-    -- Constants
-    local LOCAL_PLAYER = Players.LocalPlayer
-    local CAMERA = workspace.CurrentCamera
-    
     --[=[
-        Returns the LocalPlayer instance.
+        Returns the LocalPlayer instance safely.
     ]=]
     function Utils.GetLocalPlayer()
-        return LOCAL_PLAYER
+        return Players.LocalPlayer
     end
     
     --[=[
         Returns the current camera.
     ]=]
     function Utils.GetCamera()
-        return CAMERA
+        return workspace.CurrentCamera
     end
     
     --[=[
@@ -3537,8 +3533,23 @@ __modules['Utils.luau'] = function()
         screenGui.ResetOnSpawn = false
         screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     
-        if LOCAL_PLAYER and LOCAL_PLAYER:FindFirstChild("PlayerGui") then
-            screenGui.Parent = LOCAL_PLAYER.PlayerGui
+        local function tryParent()
+            if typeof(gethui) == "function" then
+                screenGui.Parent = gethui()
+            elseif Players.LocalPlayer and Players.LocalPlayer:FindFirstChild("PlayerGui") then
+                screenGui.Parent = Players.LocalPlayer.PlayerGui
+            elseif game:FindFirstChild("CoreGui") then
+                screenGui.Parent = game.CoreGui
+            end
+        end
+    
+        pcall(tryParent)
+    
+        -- Fallback: parent to the current script's parent if nothing else works
+        if not screenGui.Parent then
+            pcall(function()
+                screenGui.Parent = script:FindFirstAncestorOfClass("ScreenGui") or game.CoreGui
+            end)
         end
     
         return screenGui
@@ -4106,8 +4117,8 @@ __modules['init.luau'] = function()
         Kreap UI Library
         A modern, reusable, and maintainable Roblox UI framework.
     
-        Usage:
-            local Kreap = require(path.to.KreapUI)
+        Usage (loadstring):
+            local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
             local Window = Kreap:CreateWindow({ Title = "Kreap UI", Size = UDim2.fromOffset(600, 400) })
             local Tab = Window:CreateTab("Main")
             Tab:CreateButton({ Name = "Click Me", Callback = function() print("Pressed") end })

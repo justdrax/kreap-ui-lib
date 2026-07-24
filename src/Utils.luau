@@ -9,22 +9,18 @@ local Utils = {}
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 
--- Constants
-local LOCAL_PLAYER = Players.LocalPlayer
-local CAMERA = workspace.CurrentCamera
-
 --[=[
-    Returns the LocalPlayer instance.
+    Returns the LocalPlayer instance safely.
 ]=]
 function Utils.GetLocalPlayer()
-    return LOCAL_PLAYER
+    return Players.LocalPlayer
 end
 
 --[=[
     Returns the current camera.
 ]=]
 function Utils.GetCamera()
-    return CAMERA
+    return workspace.CurrentCamera
 end
 
 --[=[
@@ -37,8 +33,23 @@ function Utils.CreateScreenGui(name: string): ScreenGui
     screenGui.ResetOnSpawn = false
     screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-    if LOCAL_PLAYER and LOCAL_PLAYER:FindFirstChild("PlayerGui") then
-        screenGui.Parent = LOCAL_PLAYER.PlayerGui
+    local function tryParent()
+        if typeof(gethui) == "function" then
+            screenGui.Parent = gethui()
+        elseif Players.LocalPlayer and Players.LocalPlayer:FindFirstChild("PlayerGui") then
+            screenGui.Parent = Players.LocalPlayer.PlayerGui
+        elseif game:FindFirstChild("CoreGui") then
+            screenGui.Parent = game.CoreGui
+        end
+    end
+
+    pcall(tryParent)
+
+    -- Fallback: parent to the current script's parent if nothing else works
+    if not screenGui.Parent then
+        pcall(function()
+            screenGui.Parent = script:FindFirstAncestorOfClass("ScreenGui") or game.CoreGui
+        end)
     end
 
     return screenGui

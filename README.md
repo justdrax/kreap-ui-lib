@@ -6,7 +6,7 @@ A modern, reusable, and maintainable Roblox UI framework written in Luau.
 
 - **Window System**: Draggable, minimizable, closable windows with automatic positioning and multiple window support.
 - **Tabs**: Animated tab switching with active indicators and visibility control.
-- **UI Elements**: Button, Toggle, Slider, Dropdown, Textbox, Label, and Section grouping.
+- **UI Elements**: Button, Toggle, Slider, Dropdown, Textbox, Label, Keybind, Color Picker, Searchable Dropdown, and Section grouping.
 - **Animation System**: Smooth, short, and consistent TweenService-based animations.
 - **Notification System**: Info, success, warning, and error notifications with queue support.
 - **Popup System**: Custom modal dialogs with buttons and input fields.
@@ -16,21 +16,7 @@ A modern, reusable, and maintainable Roblox UI framework written in Luau.
 
 ## Quick Start
 
-### Roblox Module
-
-```luau
-local Kreap = require(path.to.KreapUI)
-```
-
-### Loadstring (Single File)
-
-Use the bundled file in `dist/KreapUI.luau`:
-
-```luau
-local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
-```
-
-### Create a Window
+The easiest way to use Kreap UI is through the single-file loadstring bundle.
 
 ```luau
 local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
@@ -69,6 +55,16 @@ Tab:CreateSlider({
 })
 ```
 
+## Using as a Roblox Module
+
+If you prefer to require the module directly, replace `PATH_TO_MODULE` with the actual location of the module in your game or tool.
+
+```luau
+local Kreap = require(PATH_TO_MODULE)
+```
+
+> **Note:** `PATH_TO_MODULE` is a placeholder. If you paste the literal text `path.to.KreapUI` you will get an error like `attempt to index nil with 'to'`.
+
 ## Project Structure
 
 ```
@@ -84,13 +80,26 @@ src/
     Dropdown.luau
     Textbox.luau
     Label.luau
+    Keybind.luau
+    ColorPicker.luau
+    SearchableDropdown.luau
   Notification.luau      -- Notification system
   Popup.luau             -- Popup system
-  KeySystem.luau       -- Key authentication system
+  KeySystem.luau         -- Key authentication system
   Theme.luau             -- Theme manager
   Animation.luau         -- Animation helpers
   Utils.luau             -- Utility functions
 ```
+
+## Examples
+
+See the `examples/` folder for ready-to-run scripts, including:
+
+- `LoadstringQuickStart.luau` - Minimal loadstring example
+- `BasicWindow.luau` - Window with a few elements
+- `AllElements.luau` - Every element in one place
+- `KeySystemExample.luau` - Key system demo
+- `LoadstringTest.luau` - Debug helper that catches and prints errors
 
 ## Theme
 
@@ -124,6 +133,20 @@ end)
 
 KeySystem:Show()
 ```
+
+## Troubleshooting
+
+### `attempt to index nil with 'to'`
+
+This error means you copied a placeholder like `require(path.to.KreapUI)` literally. Use the loadstring URL shown in **Quick Start** or replace `path.to.KreapUI` with the real module path.
+
+## Building the Bundle
+
+```bash
+python build.py
+```
+
+This generates `dist/KreapUI.luau`, a single-file version of the library suitable for `loadstring`.
 
 ## License
 

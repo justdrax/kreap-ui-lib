@@ -1,50 +1,46 @@
 --[[
-    Kreap UI - Loadstring Test Script
-    Run this in a Roblox executor to verify the bundle works.
+    Kreap UI - Loadstring Debug Test
+    Run this in a Roblox executor. It will print detailed error info.
 --]]
 
-local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
+local ok, err = pcall(function()
+    print("[Kreap Debug] Fetching bundle...")
+    local source = game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau")
+    print("[Kreap Debug] Bundle fetched, length:", #source)
 
-local Window = Kreap:CreateWindow({
-    Title = "Loadstring Test",
-    Size = UDim2.fromOffset(500, 350),
-})
+    print("[Kreap Debug] Compiling bundle...")
+    local func, compileErr = loadstring(source)
+    if not func then
+        error("Compile failed: " .. tostring(compileErr))
+    end
 
-local Tab = Window:CreateTab("Main")
+    print("[Kreap Debug] Running bundle...")
+    local Kreap = func()
+    if not Kreap then
+        error("Bundle returned nil")
+    end
+    print("[Kreap Debug] Bundle returned:", Kreap.Name, Kreap.Version)
 
-Tab:CreateLabel({ Name = "Loadstring bundle loaded successfully!" })
+    print("[Kreap Debug] Creating window...")
+    local Window = Kreap:CreateWindow({
+        Title = "Loadstring Debug",
+        Size = UDim2.fromOffset(500, 350),
+    })
 
-Tab:CreateButton({
-    Name = "Test Notification",
-    Callback = function()
-        Kreap:Notify({ Title = "It works!", Content = "The loadstring bundle is functional.", Duration = 3 })
-    end,
-})
+    local Tab = Window:CreateTab("Main")
+    Tab:CreateLabel({ Name = "Bundle loaded successfully!" })
+    Tab:CreateButton({
+        Name = "Test Notification",
+        Callback = function()
+            Kreap:Notify({ Title = "Success", Content = "It works!", Duration = 3 })
+        end,
+    })
+    print("[Kreap Debug] Done.")
+end)
 
-Tab:CreateToggle({
-    Name = "Test Toggle",
-    Default = true,
-    Callback = function(value)
-        print("Toggle:", value)
-    end,
-})
-
-Tab:CreateSlider({
-    Name = "Test Slider",
-    Min = 0,
-    Max = 100,
-    Value = 50,
-    Callback = function(value)
-        print("Slider:", value)
-    end,
-})
-
-Tab:CreateDropdown({
-    Name = "Test Dropdown",
-    Options = { "A", "B", "C" },
-    Callback = function(value)
-        print("Dropdown:", value)
-    end,
-})
-
-print("Kreap UI loadstring test loaded.")
+if not ok then
+    warn("[Kreap Debug] ERROR:", tostring(err))
+    warn("[Kreap Debug] Traceback:", debug.traceback())
+else
+    print("[Kreap Debug] No errors.")
+end

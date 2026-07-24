@@ -21,23 +21,23 @@ Animation.Presets = {
 --[=[
     Creates and plays a tween for the given object.
     Optionally accepts a callback executed when the tween completes.
-]=]
-function Animation.Tween(object: Instance, info: TweenInfo, properties: { [string]: any }, callback: (() -> ())?): Tween
-    local tween = TweenService:Create(object, info, properties)
-
-    if callback then
-        local connection: RBXScriptConnection?
-        connection = tween.Completed:Once(function()
-            if connection then
+]=]    function Animation.Tween(object: Instance, info: TweenInfo, properties: { [string]: any }, callback: (() -> ())?): Tween
+        local tween = TweenService:Create(object, info, properties)
+    
+        if callback then
+            local connection: RBXScriptConnection?
+            connection = tween.Completed:Connect(function()
+                if connection and connection.Connected then
+                    connection:Disconnect()
+                end
                 connection = nil
-            end
-            callback()
-        end)
+                callback()
+            end)
+        end
+    
+        tween:Play()
+        return tween
     end
-
-    tween:Play()
-    return tween
-end
 
 --[=[
     Tweens a UI element's transparency properties safely.

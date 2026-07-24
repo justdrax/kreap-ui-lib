@@ -1,8 +1,9 @@
 --[[
     Kreap UI - Basic Window Example
+    Replace the URL below if you are hosting the bundle somewhere else.
 --]]
 
-local Kreap = require(path.to.KreapUI)
+local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
 
 local Window = Kreap:CreateWindow({
     Title = "Basic Example",

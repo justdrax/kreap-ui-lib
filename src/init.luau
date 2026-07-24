@@ -2,8 +2,8 @@
     Kreap UI Library
     A modern, reusable, and maintainable Roblox UI framework.
 
-    Usage:
-        local Kreap = require(path.to.KreapUI)
+    Usage (loadstring):
+        local Kreap = loadstring(game:HttpGet("https://raw.githubusercontent.com/justdrax/kreap-ui-lib/main/dist/KreapUI.luau"))()
         local Window = Kreap:CreateWindow({ Title = "Kreap UI", Size = UDim2.fromOffset(600, 400) })
         local Tab = Window:CreateTab("Main")
         Tab:CreateButton({ Name = "Click Me", Callback = function() print("Pressed") end })
